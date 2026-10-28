@@ -13,7 +13,9 @@ notify-on-command-finish = always
 notify-on-command-finish-action = bell,notify
 notify-on-command-finish-after = 30s
 
+# Shell
 shell-integration = bash
+command = /opt/homebrew/bin/bash
 
 # Primary colors
 background = #1E1E1E
@@ -26,6 +28,9 @@ cursor-style-blink = false
 shell-integration-features = no-cursor
 cursor-color = #FFFFFF
 cursor-text = #1E1E1E
+
+# Perf
+window-vsync = false
 
 # Normal colors (ANSI 0-7)
 palette = 0=#666666
@@ -47,9 +52,3 @@ palette = 13=#E44CE1
 palette = 14=#40C5D1
 palette = 15=#FFFFFF
 
-<<<<<<< Updated upstream
-window-vsync = false
-||||||| Stash base
-=======
-command = /opt/homebrew/bin/bash
->>>>>>> Stashed changes

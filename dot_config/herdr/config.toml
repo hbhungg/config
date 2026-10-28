@@ -15,10 +15,14 @@ auto_switch = false
 [ui]
 prompt_new_tab_name = false
 
+agent_panel_sort = "spaces"
 [update]
 channel = "stable"
 version_check = false
 manifest_check = false
+
+[terminal]
+default_shell = "/opt/homebrew/bin/bash"
 
 [[keys.command]]
 key = "ctrl+h"

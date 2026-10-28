@@ -90,6 +90,13 @@ alias sshls='cat ~/.ssh/config'
 alias g='git'
 alias fm='cd ~/work/fluency-monorepo/'
 
+# Open nvim straight into a PR-style diff of the branch (incl. uncommitted changes).
+# Usage: vid [base]   (default: the remote's default branch, e.g. origin/main)
+vid() {
+  local base="${1:-$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/main)}"
+  nvim "+DiffviewOpen ${base}...HEAD --imply-local"
+}
+
 # fzf (static files shipped with fzf; same content as `eval "$(fzf --bash)"` but no subprocess)
 source /opt/homebrew/opt/fzf/shell/key-bindings.bash
 source /opt/homebrew/opt/fzf/shell/completion.bash
@@ -99,8 +106,6 @@ export FZF_DEFAULT_OPTS='
 . "$HOME/.cargo/env"
 
 # PATH
-export MODULAR_HOME="/Users/hung/.modular"
-export PATH="/Users/hung/.modular/pkg/packages.modular.com_mojo/bin:$PATH"
 [[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
 export PATH="$HOME/bin/:$PATH"
 export PATH="$HOME/.local/bin/:$PATH"
@@ -130,34 +135,75 @@ export NVM_DIR="$HOME/.nvm"
 [ -d "$NVM_DIR/versions/node/v24.7.0/bin" ] && export PATH="$NVM_DIR/versions/node/v24.7.0/bin:$PATH"
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
-eval "$(direnv hook bash)"
+export TG_PROVIDER_CACHE=1
+export TG_LOG_CUSTOM_FORMAT="%msg"
+export TG_EXPERIMENT=block-iteration
+
+
+# Homebrew completions (uses inlined $HOMEBREW_PREFIX; `brew --prefix` cost ~1.3s)
+for COMPLETION in "${HOMEBREW_PREFIX}/etc/bash_completion.d/"*; do
+  [[ -r "${COMPLETION}" ]] && source "${COMPLETION}"
+done
+unset COMPLETION
+
+
+# vim-herdr-navigation: forward ctrl+hjkl into fzf instead of switching panes
+export HERDR_NAV_PASSTHROUGH_RE='^fzf$'
 
 
 # pnpm
-export PNPM_HOME="/Users/hung/Library/pnpm"
+export PNPM_HOME="/Users/bigmac/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
 
-export TG_PROVIDER_CACHE=1
-export TG_LOG_CUSTOM_FORMAT="%msg"
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
 
-if type brew &>/dev/null
-then
-  HOMEBREW_PREFIX="$(brew --prefix)"
-  if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]
-  then
-    source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
-  else
-    for COMPLETION in "${HOMEBREW_PREFIX}/etc/bash_completion.d/"*
-    do
-      [[ -r "${COMPLETION}" ]] && source "${COMPLETION}"
-    done
+# Sync a GitHub pull-request stack by merging each layer into the next one.
+sync-stack() {
+  local stack_number="$1"
+  local repo base parent branch
+  local -a branches
+
+  if [[ -z "$stack_number" || ! "$stack_number" =~ ^[0-9]+$ ]]; then
+    echo "Usage: sync-stack <GitHub stack number>" >&2
+    return 2
   fi
-fi
+
+  repo="$(gh repo view --json nameWithOwner --jq .nameWithOwner)" || return
+  base="$(gh api "repos/$repo/stacks/$stack_number" --jq .base.ref)" || return
+  branches=()
+  while IFS= read -r branch; do
+    [[ -n "$branch" ]] && branches+=("$branch")
+  done < <(gh api "repos/$repo/stacks/$stack_number" --jq '.pull_requests[] | select(.state == "open") | .head.ref')
+
+  if (( ${#branches[@]} == 0 )); then
+    echo "Stack #$stack_number has no open pull requests." >&2
+    return 1
+  fi
+
+  git diff --quiet && git diff --cached --quiet || {
+    echo "Working tree must be clean before syncing a stack." >&2
+    return 1
+  }
+
+  git fetch origin || return
+  parent="origin/$base"
+
+  for branch in "${branches[@]}"; do
+    git switch "$branch" || return
+    git merge --no-edit "$parent" || return
+    git push origin "$branch" || return
+    parent="$branch"
+  done
+}
+
+# eval "$(/Users/bigmac/.local/bin/mise activate bash)"
 
 
-# vim-herdr-navigation: forward ctrl+hjkl into fzf instead of switching panes
-export HERDR_NAV_PASSTHROUGH_RE='^fzf$'
+# Added by Antigravity CLI installer
+export PATH="/Users/bigmac/.local/bin:$PATH"

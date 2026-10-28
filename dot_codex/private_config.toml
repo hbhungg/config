@@ -1,32 +1,296 @@
-model = "gpt-5.6-sol"
-model_reasoning_effort = "high"
-[projects."/Users/hung/work/fluency-monorepo"]
+model = "gpt-6-astra"
+model_reasoning_effort = "xhigh"
+notify = ["/Users/bigmac/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
+service_tier = "default"
+
+[projects."/Users/bigmac/work/fluency-monorepo"]
 trust_level = "trusted"
 
-[projects."/Users/hung/fun/baz"]
+[projects."/Users/bigmac/work/mock-flyte-project"]
 trust_level = "trusted"
+
+[projects."/Users/bigmac/work/baz"]
+trust_level = "trusted"
+
+[projects."/Users/bigmac/Documents/customer-data/thermofisher"]
+trust_level = "trusted"
+
+[projects."/Users/bigmac/work/mage"]
+trust_level = "trusted"
+
+[tui]
+screen_reader_detection_done = true
 
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 4
+gpt-6-astra = 4
+"gpt-6.1-sol" = 4
 
 [features]
-codex_hooks = true
-
-[hooks.state]
-
-[hooks.state."/Users/hung/.codex/hooks.json:post_tool_use:0:0"]
-trusted_hash = "sha256:fd1b307f6c500592df39c02d2d82fef5bd720106873dfe5599281435c7225b69"
-
-[hooks.state."/Users/hung/.codex/hooks.json:session_start:0:0"]
-trusted_hash = "sha256:e3f2d5e353ac924a217e11aa0cc8cbec9de75775ae1e8816b49e901377ad4171"
-
-[hooks.state."/Users/hung/.codex/hooks.json:user_prompt_submit:0:0"]
-trusted_hash = "sha256:9bd513e1d3d500b483612bcb74ce7bda285deed2254cea60c358d9c7a95e4073"
-
-[hooks.state."/Users/hung/.codex/hooks.json:stop:0:0"]
-trusted_hash = "sha256:91915ae5d3fb73db67f3e5ec6b3dae8d7ff905e673716e0ae2ce0699ce0ecca5"
+hooks = true
 
 [mcp_servers.aws-mcp]
 command = "uvx"
 args = ["mcp-proxy-for-aws@latest", "https://aws-mcp.us-east-1.api.aws/mcp", "--metadata", "INSTALL_SOURCE=aws-cli"]
+
+[mcp_servers.aws-mcp.env]
+AWS_PROFILE = "prod-admin"
+
+[mcp_servers.notion]
+url = "https://mcp.notion.com/mcp"
+
+[mcp_servers.notion.tools.notion-update-page]
+approval_mode = "approve"
+
+[mcp_servers.node_repl]
+command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
+startup_timeout_sec = 120.0
+
+[mcp_servers.node_repl.env]
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.911.61220"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex"
+CODEX_HOME = "/Users/bigmac/.codex"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/bigmac/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/bigmac/.codex/plugins/cache/openai-bundled/browser/26.911.61220/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+SKY_CUA_SERVICE_PATH = "/Users/bigmac/.codex/computer-use/Codex Computer Use.app"
+
+[mcp_servers.computer-use]
+command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
+args = ["mcp"]
+cwd = "."
+enabled = false
+
+[mcp_servers.sentry]
+url = "https://mcp.sentry.dev/mcp"
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+
+[desktop]
+followUpQueueMode = "steer"
+external-agent-import-sync-item-types = "all"
+external-agent-import-sync-enabled = true
+conversationDetailMode = "STEPS_COMMANDS"
+ambient-suggestions-enabled = false
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/Users/bigmac/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.claude-plugins-official]
+source_type = "git"
+source = "https://github.com/anthropics/claude-plugins-official.git"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/Users/bigmac/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."datadog@claude-plugins-official"]
+enabled = true
+
+[plugins."rust-analyzer-lsp@claude-plugins-official"]
+enabled = true
+
+[plugins."swift-lsp@claude-plugins-official"]
+enabled = true
+
+[plugins."vercel@claude-plugins-official"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[hooks.state]
+
+[hooks.state."datadog@claude-plugins-official:hooks/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:035dbb7b8f8791cd956af4056c5f75e2d776d0710a609d2f81f6c3c4ee33d385"
+trusted_content_hash = "sha256:2ab2061320e5d5546455253f41cae86082a001d8fd56b4cca2554b06c9ac9924"
+
+[hooks.state."datadog@claude-plugins-official:hooks/hooks.json:session_end:0:0"]
+trusted_hash = "sha256:27760efc9566bd0902d83fbc99b47fcf7b307b361593ef1181758ff3e39ec1d6"
+trusted_content_hash = "sha256:2ab2061320e5d5546455253f41cae86082a001d8fd56b4cca2554b06c9ac9924"
+
+[hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:3854f8501763b92012b4def8de676279493adfbaec8cc1d00ce72b8e80341b1c"
+trusted_content_hash = "sha256:95350000b686ae539b61b03c8444a1324a091b3f37a4e27c2436c9329e985306"
+enabled = true
+
+[hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_start:0:1"]
+trusted_hash = "sha256:34d8e6e4abd36e2448fe0032fd7a20e075b3c985eea7290379689add51264a03"
+trusted_content_hash = "sha256:95350000b686ae539b61b03c8444a1324a091b3f37a4e27c2436c9329e985306"
+
+[hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_start:0:2"]
+trusted_hash = "sha256:2ebad29288ff7fb558b111a94eea88404fdd80f7739be1bea8098ddea09b31d0"
+trusted_content_hash = "sha256:95350000b686ae539b61b03c8444a1324a091b3f37a4e27c2436c9329e985306"
+
+[hooks.state."vercel@claude-plugins-official:hooks/hooks.json:session_end:0:0"]
+trusted_hash = "sha256:5612c7e3703ff80a8463df9f42b5c4c21a21578c072ea585f90ebcfca2547929"
+trusted_content_hash = "sha256:95350000b686ae539b61b03c8444a1324a091b3f37a4e27c2436c9329e985306"
+
+[hooks.state."vercel@claude-plugins-official:hooks/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:8e8342b887788e4149d3d19edddfea5bde6b45162d036fa611b32538d1dad97b"
+trusted_content_hash = "sha256:95350000b686ae539b61b03c8444a1324a091b3f37a4e27c2436c9329e985306"
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/claude-plugins-official/datadog/0.7.17/skills/datadog-app/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/claude-plugins-official/datadog/0.7.17/skills/ddconfig/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/claude-plugins-official/datadog/0.7.17/skills/ddsetup/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/claude-plugins-official/datadog/0.7.17/skills/ddtoolsets/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/claude-plugins-official/datadog/0.7.17/skills/ddviz/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-financial-budget/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-investment-committee-memo/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-market-trends-report/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-minimal-letterhead/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-legal-memorandum/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-experiment-analysis/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-business-review/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-analytics-dashboard/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-design-report/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-operating-calendar/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-operating-review/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-project-kickoff/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-project-tracker/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-sales-pipeline/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-simple-dark-mode/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-simple-light-mode/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-strategy-memorandum/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-system-design/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-team-alignment/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-three-statement-forecast/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-primary-runtime/presentations/26.909.12148/skills/presentations/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.909.12148/skills/spreadsheets/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.909.12148/skills/excel-live-control/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/openai-primary-runtime/template-creator/26.909.12148/skills/template-creator/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/claude-plugins-official/vercel/0.50.0/skills/access-protected-vercel-deployment/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/bigmac/.codex/plugins/cache/claude-plugins-official/vercel/0.50.0/skills/build-agents/SKILL.md"
+enabled = false

@@ -2,13 +2,7 @@
   "workbench.sideBar.location": "right",
   "editor.fontFamily": "SF Mono",
   "editor.tabSize": 2,
-  "remote.SSH.configFile": "/Users/hung/.ssh/config",
-  "remote.SSH.defaultExtensions": [
-    "ms-python.python",
-    "ms-toolsai.jupyter-renderers",
-    "ms-toolsai.jupyter-keymap",
-    "ms-toolsai.jupyter"
-  ],
+  "editor.inlayHints.enabled": "off",
   "python.analysis.typeCheckingMode": "basic",
   "workbench.colorTheme": "Dark Modern",
   "editor.lineNumbers": "relative",
