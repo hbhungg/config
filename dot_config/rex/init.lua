@@ -38,6 +38,7 @@ rex.bind("`>[", "pane.copy_mode.enter")
 rex.bind("`>x", "client.close")
 rex.bind("`>=", "pane.split", { direction = "right" })
 rex.bind("`>-", "pane.split", { direction = "down" })
+rex.bind("`>k", "session.switch")
 rex.bind("shift+enter", "pane.send_key", { key = "shift+enter" })
 
 -- Pane navigation (vim-tmux-navigator style), as requested
