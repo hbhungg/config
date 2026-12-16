@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# git wswitch -c <name> [<start-point>]  new branch + worktree at ~/work/.worktrees/<name>
+# git wswitch <name>                     worktree for an existing branch (or print where it already is)
+# Start point defaults to the freshly fetched origin default branch. Prints the worktree path.
+set -euo pipefail
+
+root="${GIT_WSWITCH_ROOT:-$HOME/work/.worktrees}"
+create=false
+if [ "${1:-}" = "-c" ]; then create=true; shift; fi
+name="${1:?usage: git wswitch [-c] <name> [<start-point>]}"
+dir="$root/$name"
+
+existing=$(git worktree list --porcelain | awk -v b="refs/heads/$name" '/^worktree /{w=substr($0,10)} $0=="branch "b{print w}')
+if [ -n "$existing" ]; then
+  $create && { echo "git wswitch: branch '$name' already exists at $existing" >&2; exit 1; }
+  echo "$existing"
+  exit 0
+fi
+
+mkdir -p "$(dirname "$dir")"
+if $create; then
+  git fetch -q origin
+  start="${2:-$(git symbolic-ref -q --short refs/remotes/origin/HEAD || echo origin/main)}"
+  git worktree add -q --no-track -b "$name" "$dir" "$start"
+else
+  git worktree add -q "$dir" "$name"
+fi
+echo "$dir"
