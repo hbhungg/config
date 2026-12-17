@@ -41,8 +41,42 @@ rex.bind("`>-", "pane.split", { direction = "down" })
 rex.bind("`>k", "session.switch")
 rex.bind("shift+enter", "pane.send_key", { key = "shift+enter" })
 
--- Pane navigation (vim-tmux-navigator style), as requested
-rex.bind("ctrl+h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+l", "pane.focus", { direction = "right" })
+-- Pane navigation (vim-tmux-navigator style): fzf and vim use ctrl+hjkl themselves,
+-- so forward the key when one of them is in the foreground. Rex's process method only
+-- names the process-group leader (zsh for fzf's ctrl-r widget, find in `find | fzf`),
+-- so scan the pane's tty for foreground processes the way vim-tmux-navigator does.
+local passthrough = { fzf = true, vim = true, nvim = true, vi = true }
+
+local function foreground_wants_key()
+  local view = rex.session.view{}
+  if view == nil then return false end
+  for _, w in ipairs(view.windows or {}) do
+    if w.window_id == view.active_window_id and w.focused_block_id then
+      local p = rex.call("block.method", {
+        session_id = view.session_id, block_id = w.focused_block_id, method = "process",
+      })
+      if p == nil or p.child == nil then return false end
+      local ps = rex.exec{ "sh", "-c", 'ps -o stat=,comm= -t "$(ps -o tty= -p "$1")"', "sh", tostring(p.child.pid) }
+      for stat, comm in ((ps and ps.stdout) or ""):gmatch("(%S+)%s+([^\n]+)") do
+        if stat:find("+", 1, true) and passthrough[comm:match("([^/]+)%s*$")] then return true end
+      end
+      return false
+    end
+  end
+  return false
+end
+
+for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  rex.action{
+    name  = "navigate_" .. direction,
+    title = "Navigate " .. direction,
+    run   = function()
+      if foreground_wants_key() then
+        rex.client.queue("pane.send_key", { key = "ctrl+" .. key })
+      else
+        rex.client.queue("pane.focus", { direction = direction })
+      end
+    end,
+  }
+  rex.bind("ctrl+" .. key, "navigate_" .. direction)
+end
